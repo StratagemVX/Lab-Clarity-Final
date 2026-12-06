@@ -6,6 +6,8 @@
 
 ---
 
+[View screenshots](#14-user-guide--screenshots) · [Run locally](#20-installation-development--deployment) · [Try the walkthrough](#23-evaluator-walkthrough--5-minute-demo-script)
+
 ## Table of Contents
 
 1. [Executive Summary](#1-executive-summary)
@@ -40,7 +42,7 @@
 
 ## 1. Executive Summary
 
-`Lab-Clarity-Final` is a public React, TypeScript, Vite, Tailwind CSS, and shadcn/ui web application.
+LabClarity brings lab-test selection, manual value entry, and report-image upload into a single workspace for viewing results and comparing entries.
 
 ## 2. Problem Statement & Motivation
 
@@ -105,9 +107,11 @@ Not applicable — static/UI presentation project without numerical optimization
 
 ## 13. Worked Examples & User Flow
 
-Build with `npm run build` and preview via `npm run preview` to inspect `Lab-Clarity-Final` locally.
+Open the manual-entry workflow, select a category and test, and enter a synthetic lab value. Review the displayed result. For the report-image workflow, start from the upload view.
 
 ## 14. User Guide & Screenshots
+
+Follow the [worked example](#13-worked-examples--user-flow) after [local setup](#20-installation-development--deployment). The captures below show the starting view at desktop and phone widths.
 
 ### Desktop View (`1440×900`)
 ![Lab-Clarity-Final Desktop Overview](docs/screenshots/overview-desktop.png)
