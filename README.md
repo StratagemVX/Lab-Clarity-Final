@@ -1,87 +1,92 @@
-# Lab Clarity — Medical Diagnostic Biomarker & Lab Report Intelligence Platform
+# LabClarity (`Lab-Clarity-Final`)
 
-> An automated clinical laboratory report intelligence platform evaluating extracted physiological biomarkers against standard reference intervals with Docker containerization and PDF clinical export.
+A React + TypeScript + Vite web application for presenting and interpreting laboratory report data, built with Tailwind CSS and shadcn/ui.
 
-[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6.svg)](https://www.typescriptlang.org/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-blue.svg)](https://www.docker.com/)
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.4-38B2AC.svg)](https://tailwindcss.com/)
+> **Status:** Canonical public frontend application (`npm run build` verified passing).
 
 ---
 
-## Executive Overview
+## Table of Contents
 
-Lab Clarity (`Lab-Clarity-Final`) is a clinical laboratory diagnostic intelligence platform developed to translate complex blood work and pathology lab values into actionable, visual health metrics. By parsing physiological parameters, contextualizing extracted numbers against demographic reference intervals, and rendering categorized biomarker dashboards (Complete Blood Count, Lipid Panels, Metabolic Profiles, Renal Metrics), Lab Clarity empowers patients and clinicians to detect anomalies rapidly.
-
----
-
-## Core Capabilities & Features
-
-### Implemented Features
-- **Automated Biomarker Range Evaluation (`ExtractedValuesDisplay.tsx`):** Compares patient lab values against standard clinical reference intervals, color-coding Low, Normal, Borderline, and Critical metrics.
-- **Categorized Physiological Panels (`CategorySelector.tsx`):** Automatically organizes tests into clinical categories: Hematology, Lipid Profile, Renal Function, Liver Panel, and Metabolic Markers.
-- **Clinical Summary PDF Export (`PDFExport.tsx`):** Generates clean, formatted diagnostic summary reports for physician consultations.
-- **Historical Comparison View (`ComparisonView.tsx`):** Visual progression tracking comparing previous lab values over time.
-- **Containerized Deployment Infrastructure:** Production `Dockerfile` and `.dockerignore` optimized for multi-stage container deployments.
+- [Overview](#overview)
+- [Routes & Stack](#routes--stack)
+- [Project Structure](#project-structure)
+- [Setup & Run](#setup--run)
+- [Verification](#verification)
+- [Known Limitations](#known-limitations)
+- [Attribution](#attribution)
 
 ---
 
-## System Architecture
+## Overview
 
-```mermaid
-flowchart LR
-    Report[Lab Report Values] --> Parser[Biomarker Extraction Engine]
-    Parser --> Validator[Unit Normalizer & Range Validator]
-    Validator --> Evaluator[Clinical Reference Range Engine]
-    Evaluator --> UI[Interactive Diagnostic Dashboard]
-    UI --> PDF[PDF Diagnostic Exporter]
-```
+`Lab-Clarity-Final` renders a single-page laboratory report clarity interface (`/` -> `src/pages/Index.tsx`, `*` -> `src/pages/NotFound.tsx`) using React, TypeScript, Tailwind CSS, and shadcn/ui components.
 
 ---
 
-## Directory Structure
+## Routes & Stack
+
+| Route | Component | Purpose |
+|---|---|---|
+| `/` | `src/pages/Index.tsx` | Main LabClarity application |
+| `*` | `src/pages/NotFound.tsx` | 404 fallback page |
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui
+
+---
+
+## Project Structure
 
 ```text
 Lab-Clarity-Final/
+├── public/
 ├── src/
 │   ├── components/
-│   │   ├── CategorySelector.tsx     # Diagnostic panel selector
-│   │   ├── ComparisonView.tsx       # Historical biomarker comparison
-│   │   ├── DisclaimerBanner.tsx     # Clinical notice banner
-│   │   ├── ExtractedValuesDisplay.tsx # Biomarker indicator cards
-│   │   ├── ImageUploader.tsx        # Report image / document uploader
-│   │   ├── PDFExport.tsx            # Formatted PDF export generator
-│   │   └── ResultDisplay.tsx        # Diagnostic visual results shell
-│   ├── App.tsx                      # Main application view container
-│   └── main.tsx                     # React DOM mount point
-├── Dockerfile                       # Multi-stage production container build
-├── .dockerignore                    # Build optimization directives
-├── package.json                     # Dependencies and scripts
-└── README.md                        # Master repository technical documentation
+│   ├── hooks/
+│   ├── pages/
+│   │   ├── Index.tsx
+│   │   └── NotFound.tsx
+│   ├── App.tsx
+│   └── main.tsx
+├── package.json
+├── tailwind.config.ts
+└── README.md
 ```
 
 ---
 
-## Setup & Execution
+## Setup & Run
 
-### Local Development
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-### Docker Production Deployment
+Other scripts:
 ```bash
-docker build -t lab-clarity .
-docker run -p 80:80 lab-clarity
+npm run build
+npm run lint
+npm run preview
 ```
 
 ---
 
-## Contributor Attribution & Profile
+## Verification
 
-- **Lead Engineer:** Chethan Kumar B S (`StratagemVX`)
-- **Institution:** Department of Computer Science & Engineering, MVJ College of Engineering
+Verified on Node `v22.14.0`:
+- `npm ci` — **Passed**
+- `npm run build` — **Passed** (`dist/` built in `28.71s`)
+- `npm run lint` — **Pre-existing failure** (`8` errors, `10` warnings, including `@typescript-eslint/no-require-imports` in `tailwind.config.ts`)
+
+---
+
+## Known Limitations
+
+- Pre-existing ESLint errors remain in `tailwind.config.ts` and UI scaffold files.
+
+---
+
+## Attribution
+
+- **Author:** Chethan Kumar B S (`StratagemVX`)
 - **GitHub:** [https://github.com/StratagemVX](https://github.com/StratagemVX)
-- **Portfolio:** [https://chethan-kumar-portfolio.vercel.app/](https://chethan-kumar-portfolio.vercel.app/)
-- **LinkedIn:** [https://linkedin.com/in/chethan-kumar-b-s-781a002bb](https://linkedin.com/in/chethan-kumar-b-s-781a002bb)
