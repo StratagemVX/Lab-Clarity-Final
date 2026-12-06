@@ -112,7 +112,7 @@ const PDFExport = ({ test, value, className }: PDFExportProps) => {
     });
 
     // Interpretation
-    const finalY = (doc as any).lastAutoTable.finalY || 150;
+    const finalY = (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable?.finalY || 150;
     
     doc.setFontSize(14);
     doc.setFont("helvetica", "bold");
